@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System & Network Report</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background:#0f172a; margin:0; padding:24px; color:#e5e7eb; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    h1 { font-size:28px; margin:0 0 8px; }
+    .meta { font-size:13px; color:#9ca3af; margin-bottom:20px; }
+    .cards { display:flex; flex-wrap:wrap; gap:16px; margin-bottom:24px; }
+    .card { flex:1 1 200px; background:linear-gradient(135deg,#111827,#020617); border-radius:14px; padding:14px 16px; border:1px solid rgba(148,163,184,.35); box-shadow:0 10px 30px rgba(15,23,42,.6); }
+    .card h2 { font-size:14px; text-transform:uppercase; letter-spacing:.08em; color:#9ca3af; margin:0 0 6px; }
+    .card .value { font-size:16px; font-weight:600; color:#e5e7eb; }
+    .card .sub { font-size:11px; color:#6b7280; margin-top:4px; }
+    .log-wrapper { background:#020617; border-radius:16px; border:1px solid rgba(55,65,81,.7); padding:16px 18px; }
+    .log-title { font-size:14px; color:#9ca3af; margin:0 0 8px; display:flex; align-items:center; justify-content:space-between; }
+    .log-title span { font-size:11px; color:#6b7280; }
+    pre { margin:0; background:#020617; color:#e5e7eb; padding:0; overflow-x:auto; font-size:11px; line-height:1.45; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace; }
+    code { font-family: inherit; }
+    .badge { display:inline-block; padding:2px 6px; border-radius:999px; background:#111827; font-size:11px; color:#9ca3af; border:1px solid #1f2937; }
+    @media (max-width: 700px) { .cards { flex-direction:column; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>System & Network Report</h1>
+    <div class="meta">Generated on: 2025-12-04 21:15:07 – Host: Viktors-MacBook-Air-2.local</div>
+    <div class="cards">
+      <div class="card">
+        <h2>CPU Load (1 / 5 / 15 min)</h2>
+        <div class="value">2.04 2.78 4.24</div>
+        <div class="sub">Parsed from last <code>uptime</code> line.</div>
+      </div>
+      <div class="card">
+        <h2>Memory – Free Pages</h2>
+        <div class="value">3602</div>
+        <div class="sub">From <code>vm_stat</code> &quot;Pages free&quot;.</div>
+      </div>
+      <div class="card">
+        <h2>Root Disk Usage</h2>
+        <div class="value">2%</div>
+        <div class="sub">From last <code>df -h</code> line ending with <code>/</code>.</div>
+      </div>
+      <div class="card">
+        <h2>Network – google.com</h2>
+        <div class="value" style="font-size:12px; line-height:1.3;">4 packets transmitted, 4 packets received, 0.0% packet loss</div>
+        <div class="sub">Ping statistics (latency / packet loss).</div>
+      </div>
+    </div>
+    <div class="log-wrapper">
+      <p class="log-title">Raw log output <span class="badge">./sysmon.log</span></p>
+      <pre><code>
+==================================================
+System & Network Report - 2025-12-04 21:14:38
+Host: Viktors-MacBook-Air-2.local
+Mode: all | Interval: 5s | Count: 3
+Log file: ./sysmon.log
+==================================================
+
+--- RUN 1 / 3 ---
+Timestamp: 2025-12-04 21:14:38
+
+### CPU STATUS ###
+21:14  up 4 days,  3:03, 2 users, load averages: 2.37 2.90 4.33
+
+### MEMORY STATUS ###
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                4115.
+Pages active:                             76124.
+Pages inactive:                           73590.
+Pages speculative:                         1742.
+Pages throttled:                              0.
+Pages wired down:                        127380.
+Pages purgeable:                            392.
+"Translation faults":                 544094874.
+Pages copy-on-write:                    5881100.
+Pages zero filled:                    162502249.
+Pages reactivated:                    205176871.
+Pages purged:                          32251723.
+File-backed pages:                        52072.
+Anonymous pages:                          99384.
+Pages stored in compressor:              748269.
+Pages occupied by compressor:            204480.
+Decompressions:                       237634986.
+Compressions:                         262335963.
+Pageins:                               39434058.
+Pageouts:                                713812.
+Swapins:                                7393351.
+Swapouts:                               8647896.
+
+### DISK STATUS ###
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   228Gi    11Gi   1.9Gi    86%    447k   20M    2%   /
+devfs            228Ki   228Ki     0Bi   100%     788     0  100%   /dev
+/dev/disk3s6     228Gi   3.0Gi   1.9Gi    62%       3   20M    0%   /System/Volumes/VM
+/dev/disk3s2     228Gi   7.3Gi   1.9Gi    80%    1.3k   20M    0%   /System/Volumes/Preboot
+/dev/disk3s4     228Gi   2.2Mi   1.9Gi     1%      66   20M    0%   /System/Volumes/Update
+/dev/disk1s2     500Mi   6.0Mi   483Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1     500Mi   5.8Mi   483Mi     2%      30  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3     500Mi   988Ki   483Mi     1%      68  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5     228Gi   204Gi   1.9Gi   100%    1.8M   20M    8%   /System/Volumes/Data
+map auto_home      0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk5s1     4.1Gi   3.9Gi   143Mi    97%      13  1.5M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-433F0E12-B38B-4FFB-9C9C-A82E05A01426
+/dev/disk7s1     9.8Gi   9.5Gi   282Mi    98%    262k  2.9M    8%   /Library/Developer/CoreSimulator/Volumes/watchOS_22R5346a
+/dev/disk9s1      16Gi    16Gi   426Mi    98%    600k  4.4M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23A343
+/dev/disk11s1    7.9Gi   7.6Gi   236Mi    98%      13  2.4M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-B866F9C0-6036-461D-A1DE-90BB35BB1807
+/dev/disk13s1     18Gi    17Gi   453Mi    98%    438k  4.6M    9%   /Library/Developer/CoreSimulator/Volumes/iOS_22A5346a
+/dev/disk15s1    8.3Gi   7.5Gi   785Mi    91%    498k  8.0M    6%   /Library/Developer/CoreSimulator/Volumes/iOS_21A328
+
+### NETWORK STATUS ###
+PING to google.com:
+PING google.com (216.58.213.110): 56 data bytes
+64 bytes from 216.58.213.110: icmp_seq=0 ttl=117 time=4.904 ms
+64 bytes from 216.58.213.110: icmp_seq=1 ttl=117 time=8.863 ms
+64 bytes from 216.58.213.110: icmp_seq=2 ttl=117 time=6.015 ms
+64 bytes from 216.58.213.110: icmp_seq=3 ttl=117 time=8.438 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 4.904/7.055/8.863/1.650 ms
+
+PING to github.com:
+PING github.com (140.82.121.4): 56 data bytes
+64 bytes from 140.82.121.4: icmp_seq=0 ttl=52 time=43.920 ms
+64 bytes from 140.82.121.4: icmp_seq=1 ttl=52 time=48.406 ms
+64 bytes from 140.82.121.4: icmp_seq=2 ttl=52 time=48.715 ms
+64 bytes from 140.82.121.4: icmp_seq=3 ttl=52 time=44.366 ms
+
+--- github.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 43.920/46.352/48.715/2.217 ms
+
+
+--- RUN 2 / 3 ---
+Timestamp: 2025-12-04 21:14:50
+
+### CPU STATUS ###
+21:14  up 4 days,  3:03, 2 users, load averages: 2.24 2.85 4.30
+
+### MEMORY STATUS ###
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                4356.
+Pages active:                             81990.
+Pages inactive:                           80621.
+Pages speculative:                          386.
+Pages throttled:                              0.
+Pages wired down:                        121861.
+Pages purgeable:                           3118.
+"Translation faults":                 544132087.
+Pages copy-on-write:                    5881965.
+Pages zero filled:                    162509980.
+Pages reactivated:                    205180903.
+Pages purged:                          32259652.
+File-backed pages:                        51133.
+Anonymous pages:                         111864.
+Pages stored in compressor:              733671.
+Pages occupied by compressor:            198286.
+Decompressions:                       237651373.
+Compressions:                         262339209.
+Pageins:                               39434565.
+Pageouts:                                713846.
+Swapins:                                7393379.
+Swapouts:                               8647896.
+
+### DISK STATUS ###
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   228Gi    11Gi   1.9Gi    86%    447k   20M    2%   /
+devfs            228Ki   228Ki     0Bi   100%     788     0  100%   /dev
+/dev/disk3s6     228Gi   3.0Gi   1.9Gi    62%       3   20M    0%   /System/Volumes/VM
+/dev/disk3s2     228Gi   7.3Gi   1.9Gi    80%    1.3k   20M    0%   /System/Volumes/Preboot
+/dev/disk3s4     228Gi   2.2Mi   1.9Gi     1%      66   20M    0%   /System/Volumes/Update
+/dev/disk1s2     500Mi   6.0Mi   483Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1     500Mi   5.8Mi   483Mi     2%      30  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3     500Mi   988Ki   483Mi     1%      68  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5     228Gi   204Gi   1.9Gi   100%    1.8M   20M    8%   /System/Volumes/Data
+map auto_home      0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk5s1     4.1Gi   3.9Gi   143Mi    97%      13  1.5M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-433F0E12-B38B-4FFB-9C9C-A82E05A01426
+/dev/disk7s1     9.8Gi   9.5Gi   282Mi    98%    262k  2.9M    8%   /Library/Developer/CoreSimulator/Volumes/watchOS_22R5346a
+/dev/disk9s1      16Gi    16Gi   426Mi    98%    600k  4.4M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23A343
+/dev/disk11s1    7.9Gi   7.6Gi   236Mi    98%      13  2.4M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-B866F9C0-6036-461D-A1DE-90BB35BB1807
+/dev/disk13s1     18Gi    17Gi   453Mi    98%    438k  4.6M    9%   /Library/Developer/CoreSimulator/Volumes/iOS_22A5346a
+/dev/disk15s1    8.3Gi   7.5Gi   785Mi    91%    498k  8.0M    6%   /Library/Developer/CoreSimulator/Volumes/iOS_21A328
+
+### NETWORK STATUS ###
+PING to google.com:
+PING google.com (216.58.213.110): 56 data bytes
+64 bytes from 216.58.213.110: icmp_seq=0 ttl=117 time=15.061 ms
+64 bytes from 216.58.213.110: icmp_seq=1 ttl=117 time=9.210 ms
+64 bytes from 216.58.213.110: icmp_seq=2 ttl=117 time=16.280 ms
+64 bytes from 216.58.213.110: icmp_seq=3 ttl=117 time=10.083 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 9.210/12.659/16.280/3.058 ms
+
+PING to github.com:
+PING github.com (140.82.121.4): 56 data bytes
+64 bytes from 140.82.121.4: icmp_seq=0 ttl=52 time=42.133 ms
+64 bytes from 140.82.121.4: icmp_seq=1 ttl=52 time=40.014 ms
+64 bytes from 140.82.121.4: icmp_seq=2 ttl=52 time=41.181 ms
+64 bytes from 140.82.121.4: icmp_seq=3 ttl=52 time=45.881 ms
+
+--- github.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 40.014/42.302/45.881/2.198 ms
+
+
+--- RUN 3 / 3 ---
+Timestamp: 2025-12-04 21:15:01
+
+### CPU STATUS ###
+21:15  up 4 days,  3:03, 2 users, load averages: 2.04 2.78 4.24
+
+### MEMORY STATUS ###
+Mach Virtual Memory Statistics: (page size of 16384 bytes)
+Pages free:                                3602.
+Pages active:                             79878.
+Pages inactive:                           73681.
+Pages speculative:                         5560.
+Pages throttled:                              0.
+Pages wired down:                        121376.
+Pages purgeable:                              2.
+"Translation faults":                 544184179.
+Pages copy-on-write:                    5882863.
+Pages zero filled:                    162519455.
+Pages reactivated:                    205200541.
+Pages purged:                          32268881.
+File-backed pages:                        64110.
+Anonymous pages:                          95009.
+Pages stored in compressor:              745842.
+Pages occupied by compressor:            203284.
+Decompressions:                       237671129.
+Compressions:                         262371291.
+Pageins:                               39443132.
+Pageouts:                                713866.
+Swapins:                                7393523.
+Swapouts:                               8647896.
+
+### DISK STATUS ###
+Filesystem        Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk3s1s1   228Gi    11Gi   1.9Gi    86%    447k   20M    2%   /
+devfs            228Ki   228Ki     0Bi   100%     788     0  100%   /dev
+/dev/disk3s6     228Gi   3.0Gi   1.9Gi    62%       3   20M    0%   /System/Volumes/VM
+/dev/disk3s2     228Gi   7.3Gi   1.9Gi    80%    1.3k   20M    0%   /System/Volumes/Preboot
+/dev/disk3s4     228Gi   2.2Mi   1.9Gi     1%      66   20M    0%   /System/Volumes/Update
+/dev/disk1s2     500Mi   6.0Mi   483Mi     2%       1  4.9M    0%   /System/Volumes/xarts
+/dev/disk1s1     500Mi   5.8Mi   483Mi     2%      30  4.9M    0%   /System/Volumes/iSCPreboot
+/dev/disk1s3     500Mi   988Ki   483Mi     1%      68  4.9M    0%   /System/Volumes/Hardware
+/dev/disk3s5     228Gi   204Gi   1.9Gi   100%    1.8M   20M    8%   /System/Volumes/Data
+map auto_home      0Bi     0Bi     0Bi   100%       0     0     -   /System/Volumes/Data/home
+/dev/disk5s1     4.1Gi   3.9Gi   143Mi    97%      13  1.5M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-433F0E12-B38B-4FFB-9C9C-A82E05A01426
+/dev/disk7s1     9.8Gi   9.5Gi   282Mi    98%    262k  2.9M    8%   /Library/Developer/CoreSimulator/Volumes/watchOS_22R5346a
+/dev/disk9s1      16Gi    16Gi   426Mi    98%    600k  4.4M   12%   /Library/Developer/CoreSimulator/Volumes/iOS_23A343
+/dev/disk11s1    7.9Gi   7.6Gi   236Mi    98%      13  2.4M    0%   /Library/Developer/CoreSimulator/Cryptex/Images/bundle/SimRuntimeBundle-B866F9C0-6036-461D-A1DE-90BB35BB1807
+/dev/disk13s1     18Gi    17Gi   453Mi    98%    438k  4.6M    9%   /Library/Developer/CoreSimulator/Volumes/iOS_22A5346a
+/dev/disk15s1    8.3Gi   7.5Gi   785Mi    91%    498k  8.0M    6%   /Library/Developer/CoreSimulator/Volumes/iOS_21A328
+
+### NETWORK STATUS ###
+PING to google.com:
+PING google.com (216.58.213.110): 56 data bytes
+64 bytes from 216.58.213.110: icmp_seq=0 ttl=117 time=7.528 ms
+64 bytes from 216.58.213.110: icmp_seq=1 ttl=117 time=8.158 ms
+64 bytes from 216.58.213.110: icmp_seq=2 ttl=117 time=8.177 ms
+64 bytes from 216.58.213.110: icmp_seq=3 ttl=117 time=12.724 ms
+
+--- google.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 7.528/9.147/12.724/2.082 ms
+
+PING to github.com:
+PING github.com (140.82.121.4): 56 data bytes
+64 bytes from 140.82.121.4: icmp_seq=0 ttl=52 time=42.047 ms
+64 bytes from 140.82.121.4: icmp_seq=1 ttl=52 time=48.968 ms
+64 bytes from 140.82.121.4: icmp_seq=2 ttl=52 time=41.883 ms
+64 bytes from 140.82.121.4: icmp_seq=3 ttl=52 time=39.382 ms
+
+--- github.com ping statistics ---
+4 packets transmitted, 4 packets received, 0.0% packet loss
+round-trip min/avg/max/stddev = 39.382/43.070/48.968/3.565 ms
+
+
+      </code></pre>
+    </div>
+  </div>
+</body>
+</html>
